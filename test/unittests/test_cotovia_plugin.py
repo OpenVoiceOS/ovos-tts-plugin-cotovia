@@ -67,7 +67,6 @@ def test_get_tts_passes_sentence_and_arguments_to_cotovia(
 
 
 @pytest.mark.parametrize("substitution", ["$(touch {marker})", "`touch {marker}`"])
-@pytest.mark.xfail(strict=True, reason="ovos-tts-plugin-cotovia#39")
 def test_get_tts_treats_shell_syntax_in_sentence_as_text(
         cotovia_harness, tmp_path, substitution):
     plugin, output_dir = cotovia_harness
@@ -80,7 +79,6 @@ def test_get_tts_treats_shell_syntax_in_sentence_as_text(
     assert (output_dir / "stdin.bin").read_bytes() == f"{sentence}\n".encode()
 
 
-@pytest.mark.xfail(strict=True, reason="ovos-tts-plugin-cotovia#39")
 def test_get_tts_treats_shell_syntax_in_scale_factors_as_arguments(
         cotovia_harness, tmp_path):
     plugin, output_dir = cotovia_harness
