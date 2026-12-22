@@ -78,10 +78,11 @@ class CotoviaTTSPlugin(TTS):
         output_path = join(gettempdir(), "cotovia")
         makedirs(output_path, exist_ok=True)
 
-        cmd = f'echo "{sentence}" | {self.bin} --voice={voice} --lang={lang} ' \
-              f'--pitch-scale={pitch} --time-scale={ts} --wav-file-output ' \
-              f'--output-dir={output_path} --data-dir={self.data_path}'
-        subprocess.call(cmd, shell=True)
+        cmd = [self.bin, f"--voice={voice}", f"--lang={lang}",
+               f"--pitch-scale={pitch}", f"--time-scale={ts}",
+               "--wav-file-output", f"--output-dir={output_path}",
+               f"--data-dir={self.data_path}"]
+        subprocess.run(cmd, input=f"{sentence}\n".encode("utf-8"))
         shutil.move(f"{output_path}/default.wav", wav_file)
 
         return (wav_file, None)  # No phonemes
