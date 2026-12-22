@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/tree/0.5.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/compare/0.5.0a3...0.5.1a1)
+
+**Merged pull requests:**
+
+- fix: remove shell interpretation from cotovia synthesis [\#40](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/pull/40) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.0a3](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/tree/0.5.0a3) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/compare/0.5.0a2...0.5.0a3)
