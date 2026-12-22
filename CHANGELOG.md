@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.2a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/tree/0.5.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/compare/0.5.1a1...0.5.2a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#42](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/pull/42) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.1a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/tree/0.5.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/compare/0.5.0a3...0.5.1a1)
