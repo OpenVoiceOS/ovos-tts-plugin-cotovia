@@ -1,48 +1,45 @@
 # ovos-tts-plugin-cotovia
 
-OVOS TTS plugin wrapping the Cotovia unit-selection synthesizer for Galician (`gl`) and Spanish (`es`).
+OpenVoiceOS TTS plugin that runs the Cotovia synthesizer for Galician (`gl`) and Spanish (`es`).
 
-## Setup
+## Map
+
+| Path | Content |
+|---|---|
+| `ovos_tts_plugin_cotovia/__init__.py` | `CotoviaTTSPlugin` and the voice list `CotoviaTTSPluginConfig` |
+| `ovos_tts_plugin_cotovia/bin/` | `cotovia` programs for x86_64 and aarch64 |
+| `ovos_tts_plugin_cotovia/data/lang/` | Galician and Spanish language data, with its authors and license |
+| `ovos_tts_plugin_cotovia/version.py` | Version block that the release workflows write |
+| `pyproject.toml` | Metadata and the `opm.tts` and `opm.tts.config` entry points |
+| `test/unittests/` | Tests that use a fake `cotovia` program |
+| `test/end2end/` | Intelligibility test that needs the Cotovia packages |
+| `Dockerfile`, `docker-compose.yml` | Image that runs the plugin in `ovos-tts-server` |
+| `docs/` | User documentation, start at `docs/index.md` |
+
+## Commands
 
 ```bash
-pip install ovos-tts-plugin-cotovia
+uv venv .venv
+uv pip install --python .venv/bin/python --prerelease=allow -e . pytest
+.venv/bin/python -m pytest test/unittests   # .github/workflows/build-tests.yml
+ruff check .                                # .github/workflows/lint.yml
+python3 docs/check_examples.py              # compares the docs with the source
 ```
 
-The plugin shells out to the `cotovia` binary. It is not bundled by pip: install the system packages (Debian `.deb` from SourceForge, or Arch via `debtap`) plus at least one voice and the `lang` data. The plugin falls back to a bundled binary at `ovos_tts_plugin_cotovia/bin/cotovia_<machine>` (x86_64, aarch64) if `cotovia` is not on PATH, then to `/usr/bin/cotovia`. Voice/lang data is expected at `data_path` (default `/usr/share/cotovia/data`).
+`.github/workflows/tts-intelligibility.yml` installs the Debian packages and runs
+`test/end2end/test_tts_intelligibility.py`. A low score does not fail the job.
 
-## Test
+## Rules that a test or a workflow enforces
 
-No test suite exists. There is no `tests/` directory and no runnable test command. A manual smoke check is the `__main__` block in `ovos_tts_plugin_cotovia/__init__.py` (requires the binary + voices installed).
+### Tests and checks
 
-## Lint/Typecheck
+- `test/unittests` asserts the argument list and the standard input that `get_tts` gives to `cotovia`,
+  and the `(wav_file, None)` return value.
+- `.github/workflows/opm-check.yml` checks the plugin through its entry point.
+- `.github/workflows/license_check.yml` and `pip_audit.yml` check the dependencies.
 
-None configured.
+### Releases
 
-## Layout
-
-- `ovos_tts_plugin_cotovia/__init__.py` — `CotoviaTTSPlugin` (subclass of `ovos_plugin_manager.templates.tts.TTS`) and the `CotoviaTTSPluginConfig` dict. `get_tts()` pipes the sentence through the `cotovia` CLI and moves the produced WAV to the requested path.
-- `ovos_tts_plugin_cotovia/bin/` — committed prebuilt `cotovia` binaries for x86_64 and aarch64.
-- `ovos_tts_plugin_cotovia/data/lang/{gl,es}/` — committed linguistic data (n-grams, lexicons) for both languages.
-- `ovos_tts_plugin_cotovia/version.py` — version constants (do not edit).
-- `setup.py` — packaging; `requirements.txt` — single dep `ovos-plugin-manager`.
-
-Entry-point group: **`mycroft.plugin.tts`** (OPM TTS plugin), plus `mycroft.plugin.tts.config` for the config dict. Class: `CotoviaTTSPlugin`.
-
-## Conventions
-
-- Branches: work on `dev`, stable is `master`. NEVER use `main`.
-- Never edit `version.py`; gh-automations bumps semver from conventional-commit prefixes (`feat:`, `fix:`, `feat!:`).
-- New repos private by default.
-- Commit identity: `JarbasAi <jarbasai@mailfence.com>`.
-- CI is provided by reusable workflows from `OpenVoiceOS/gh-automations`; reference them at `@dev`.
-- No Neon / `neon-*` references.
-- No meta-commentary (no history, no dates) in code, docs, commits, or PRs.
-
-## Gotchas
-
-- `get_tts()` builds the command with `subprocess.call(cmd, shell=True)` interpolating the raw `sentence` into a shell string — shell-injection sensitive; sentences with quotes/backticks/`$` break or misbehave.
-- The Cotovia CLI cannot name its output file; it always writes `default.wav` into `--output-dir`, which the plugin then `shutil.move`s. Concurrent calls share `gettempdir()/cotovia/default.wav` and can race.
-- `available_languages` returns `es-es`/`es-gl` (the keys of `CotoviaTTSPluginConfig`), but the runtime language gate accepts only the base codes `es`/`gl`; advertised vs. accepted language tags are inconsistent.
-- The default config uses `lang: "gl-es"`, an unusual composite tag; only the part before `-` is used.
-- `setup.py` classifiers still list Python 2.7 and very old 3.x; packaging is stale.
-- `setup.py` `url`/Homepage already points at `OpenVoiceOS/ovos-tts-plugin-cotovia` (correct), but release workflows reference `TigreGotico/gh-automations` rather than `OpenVoiceOS/gh-automations`.
+- The release workflows own `version.py` and the changelog. Do not edit them by hand.
+- A merged pull request to `dev` publishes an alpha (`release_workflow.yml`).
+- A push to `master` publishes a stable release (`publish_stable.yml`).
