@@ -92,3 +92,28 @@ def test_get_tts_treats_shell_syntax_in_scale_factors_as_arguments(
     assert not marker.exists()
     argv = json.loads((output_dir / "argv.json").read_text())
     assert f"--pitch-scale={pitch}" in argv
+
+
+def test_get_tts_refuses_a_language_that_cotovia_does_not_speak(
+        cotovia_harness, tmp_path):
+    plugin, output_dir = cotovia_harness
+
+    with pytest.raises(ValueError, match="pt-PT"):
+        plugin.get_tts("olá mundo", str(tmp_path / "speech.wav"), lang="pt-PT")
+
+    assert not output_dir.exists()
+
+
+@pytest.mark.parametrize("lang,option", [
+    ("es-ES", "--lang=es"), ("gl-ES", "--lang=gl"), ("gl", "--lang=gl")])
+def test_get_tts_speaks_the_requested_language(
+        cotovia_harness, tmp_path, lang, option):
+    plugin, output_dir = cotovia_harness
+
+    plugin.get_tts("mundo", str(tmp_path / "speech.wav"), lang=lang)
+
+    assert option in json.loads((output_dir / "argv.json").read_text())
+
+
+def test_available_languages_are_spanish_and_galician():
+    assert CotoviaTTSPlugin.available_languages == {"es-es", "gl-es"}
