@@ -10,6 +10,8 @@ see: configuration.md
 
 This page is for a program that calls the plugin without the rest of OpenVoiceOS.
 It needs [Cotovia](install-cotovia.md) on the device.
+The Spanish call in the example also needs the Spanish language data in the data folder.
+The `cotovia-lang-es` package has this data.
 
 ## Example
 
