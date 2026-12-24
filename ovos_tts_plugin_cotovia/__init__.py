@@ -62,10 +62,10 @@ class CotoviaTTSPlugin(TTS):
             Tuple ((str) written file, None)
         """
         # optional kwargs, OPM will send them if they are in message.data
-        lang = (lang or self.lang).split("-")[0]
+        requested = lang or self.lang
+        lang = requested.split("-")[0]
         if lang not in ["es", "gl"]:
-            LOG.warning(f"Unsupported language! using default 'gl'")
-            lang = "gl"
+            raise ValueError(f"unsupported language: {requested}")
         voice = voice or self.voice
         pitch = pitch_scale_factor or self.pitch_scale_factor
         ts = time_scale_factor or self.time_scale_factor
@@ -106,7 +106,7 @@ CotoviaTTSPluginConfig = {
         {"lang": lang, "voice": "sabela",
          "meta": {"gender": "female", "display_name": f"Sabela",
                   "offline": True, "priority": 55}}
-    ] for lang in ["es-es", "es-gl"]
+    ] for lang in ["es-es", "gl-es"]
 }
 
 if __name__ == "__main__":
