@@ -39,6 +39,9 @@ The plugin in the image runs the program of the Debian package.
 The server keeps the audio of each sentence in a [cache](configuration.md#audio-cache).
 It runs with `--cache`, so the cache stays on disk when the server restarts.
 
+Send one request at a time. Requests that run at the same time can get the wrong audio
+([issue #47](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/issues/47)).
+
 ## Paths
 
 | Path | Result |

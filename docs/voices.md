@@ -49,7 +49,8 @@ A tag that does not work stops the load when it is the `lang` of the engine.
 In one request, it gives Galician instead.
 
 `available_languages` returns `es-es` and `es-gl`. It does not return `gl-es`.
-A tool that reads that set does not offer this plugin for Galician.
+A tool that reads that set does not offer this plugin for Galician
+([pull request #45](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/pull/45)).
 Select the plugin by name in the configuration.
 The tag `es-gl` starts with `es`, so it gives Spanish.
 

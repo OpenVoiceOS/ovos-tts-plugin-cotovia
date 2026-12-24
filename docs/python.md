@@ -40,7 +40,8 @@ The second item is `None` because the plugin gives no phonemes.
 3. The program writes a WAV file in a `cotovia` folder of the temporary directory.
 4. The plugin moves that file to `wav_file`.
 
-Run one synthesis at a time. Calls that run at the same time can get the wrong audio.
+Run one synthesis at a time. Calls that run at the same time can get the wrong audio
+([issue #47](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/issues/47)).
 
 The plugin does not check the exit status of the program, and it sets no time limit.
 A failed run can show as `FileNotFoundError` when the plugin moves the file.
