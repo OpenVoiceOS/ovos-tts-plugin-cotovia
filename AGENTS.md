@@ -42,4 +42,5 @@ python3 docs/check_examples.py              # compares the docs with the source
 
 - The release workflows own `version.py` and the changelog. Do not edit them by hand.
 - A merged pull request to `dev` publishes an alpha (`release_workflow.yml`).
+  A pull request that changes only Markdown files at the root and pages or images in `docs/` publishes none.
 - A push to `master` publishes a stable release (`publish_stable.yml`).

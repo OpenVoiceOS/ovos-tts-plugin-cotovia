@@ -43,6 +43,9 @@ Run one synthesis at a time. Calls that run at the same time can get the wrong a
 The plugin does not check the exit status of the program, and it sets no time limit.
 A failed run can show as `FileNotFoundError` when the plugin moves the file.
 
+With `voice` set, the plugin loads without the data folder.
+When `data_path` is not a folder, each `get_tts` call raises `RuntimeError`.
+
 `get_tts` does not use the audio cache. The `synth` method of the base class uses it.
 
 ---

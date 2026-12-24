@@ -36,7 +36,8 @@ The image installs these packages from SourceForge when it builds:
 
 It thus holds the Galician data and the `iago` voice. It holds no Spanish data.
 The plugin in the image runs the program of the Debian package.
-The server runs with `--cache`, so it keeps the audio of each sentence.
+The server keeps the audio of each sentence in a [cache](configuration.md#audio-cache).
+It runs with `--cache`, so the cache stays on disk when the server restarts.
 
 ## Paths
 
@@ -60,8 +61,8 @@ docker build -t cotovia-tts .
 | `COTOVIA_LANG` | `gl-es` | Global and plugin `lang` in the server configuration |
 
 To serve another voice or Spanish, add its `.deb` package to the `Dockerfile`, then set the build argument.
-The repository has a `docker-compose.yml` that runs the image with the tag `latest`.
-The workflow sets `latest` for the `master` branch. Change the tag to `dev` to run the `dev` image.
+The repository has a `docker-compose.yml`. It names the image tag `latest`, which the registry does not have.
+Change the tag to `dev` before you run `docker compose up`.
 
 ---
 
