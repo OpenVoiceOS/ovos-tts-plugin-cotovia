@@ -55,12 +55,12 @@ Arch Linux users can find packages converted with `debtap` on the
 [releases page](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/releases/tag/0.4.1).
 
 ```bash
-sudo pacman -U /home/miro/Transferências/cotovia-0.5-1-x86_64.pkg.tar.zst
-sudo pacman -U /home/miro/Transferências/cotovia-lang-es-0.5-1-any.pkg.tar.zst
-sudo pacman -U /home/miro/Transferências/cotovia-lang-gl-0.5-1-any.pkg.tar.zst
-sudo pacman -U /home/miro/Transferências/cotovia-voice-iago-0.5-1-any.pkg.tar.zst
-sudo pacman -U /home/miro/Transferências/cotovia-voice-sabela-0.5-1-any.pkg.tar.zst
-sudo pacman -U /home/miro/Transferências/cotovia-voice-sabela-large-0.5-1-any.pkg.tar.zst
+sudo pacman -U ./cotovia-0.5-1-x86_64.pkg.tar.zst \
+  ./cotovia-lang-es-0.5-1-any.pkg.tar.zst \
+  ./cotovia-lang-gl-0.5-1-any.pkg.tar.zst \
+  ./cotovia-voice-iago-0.5-1-any.pkg.tar.zst \
+  ./cotovia-voice-sabela-0.5-1-any.pkg.tar.zst \
+  ./cotovia-voice-sabela-large-0.5-1-any.pkg.tar.zst
 ```
 
 If you do not use `debtap` packages, see this guide on
