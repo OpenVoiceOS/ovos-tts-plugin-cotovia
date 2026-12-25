@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.2a2](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/tree/0.5.2a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/compare/0.5.2a1...0.5.2a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#48](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/pull/48) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: the Arch commands name files in the current folder [\#46](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/pull/46) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.2a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/tree/0.5.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/compare/0.5.1a1...0.5.2a1)
