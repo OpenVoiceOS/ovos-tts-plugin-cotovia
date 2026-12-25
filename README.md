@@ -1,128 +1,91 @@
-## Description
+# ovos-tts-plugin-cotovia
 
-This is the OVOS TTS plugin for [Cotovia TTS](http://gtm.uvigo.es/cotovia).
+<!-- agent-hint
+covers: what the plugin does, install, configuration keys, one Python example
+source: ovos_tts_plugin_cotovia/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-Cotovia is a unit-selection text-to-speech system. It builds the speech signal
-by joining prerecorded segments. Cotovia determines the sequence of sounds,
-their intonation, and their duration from the input text. It considers several
-intonation contours in parallel, and for each one it selects a sequence of
-speech units. It picks the final intonation contour based on how well the
-selected speech units fit together.
-
-### Voices
-
-Two Galician voices are available on SourceForge. These voices also work for
-Spanish, with little distortion, because Spanish phonemes are a subset of
-Galician phonemes. The nicknames of the two speakers are Iago and Sabela.
-Cotovia offers three voice options:
-
-* `iago`: a Galician male speaker, with 80 minutes of recording. It was
-  Cotovia's first voice, so its quality is limited by the short recording
-  time.
-* `sabela-large`: a Galician female speaker, with 14.5 hours of recording. Use
-  this voice for the highest quality speech when execution time does not
-  matter.
-* `sabela`: the default speaker. It uses a subset of Sabela's recordings
-  (about 4 hours), which balances quality against execution time.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) text-to-speech plugin speaks Galician and Spanish.
+It runs the [Cotovia](https://web.archive.org/web/2023/http://gtm.uvigo.es/cotovia) program on your device and writes a WAV file.
 
 ## Install
 
-Install the plugin.
-
 ```bash
-pip install ovos-tts-plugin-cotovia
+uv pip install --prerelease=allow ovos-tts-plugin-cotovia
 ```
 
-Then download and install [Cotovia](https://sourceforge.net/projects/cotovia/files/Debian%20packages/).
+Run it in the environment that runs OpenVoiceOS.
+The command needs `--prerelease=allow` because the newest stable release requires `ovos-plugin-manager` below 2.0.0.
 
-### Debian
-
-To run Cotovia, install these packages:
-
-    cotovia_0.5_amd64.deb          --- Cotovia executable
-    cotovia-lang-gl_0.5_all.deb    --- Galician linguistic data
-    cotovia-lang-es_0.5_all.deb    --- Spanish linguistic data
-
-Also install at least one voice:
-
-    cotovia-voice-iago_0.5_all.deb
-    cotovia-voice-sabela-large_0.5_all.deb
-    cotovia-voice-sabela_0.5_all.deb
-
-### Arch
-
-Arch Linux users can find packages converted with `debtap` on the
-[releases page](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/releases/tag/0.4.1).
-
-```bash
-sudo pacman -U ./cotovia-0.5-1-x86_64.pkg.tar.zst \
-  ./cotovia-lang-es-0.5-1-any.pkg.tar.zst \
-  ./cotovia-lang-gl-0.5-1-any.pkg.tar.zst \
-  ./cotovia-voice-iago-0.5-1-any.pkg.tar.zst \
-  ./cotovia-voice-sabela-0.5-1-any.pkg.tar.zst \
-  ./cotovia-voice-sabela-large-0.5-1-any.pkg.tar.zst
-```
-
-If you do not use `debtap` packages, see this guide on
-[how to install a .deb package in Arch Linux](https://www.baeldung.com/linux/arch-install-deb-package).
+Then [install Cotovia](docs/install-cotovia.md): the program, the language data and at least one voice.
+Restart OpenVoiceOS.
 
 ## Configuration
 
-```json
-  "tts": {
-    "module": "ovos-tts-plugin-cotovia",
-    "ovos-tts-plugin-cotovia": {
-      "voice": "iago"
-    }
-  }
-```
-
-### Advanced config
-
-You can set these additional parameters:
-
-- `lang`: `gl` for Galician or `es` for Spanish.
-- `voice`: `iago` or `sabela`.
-- `pitch_scale_factor`: changes pitch (default `100`).
-- `time_scale_factor`: changes speed (default `100`).
-- `bin`: path to the executable (default `/usr/bin/cotovia`).
+Add the plugin to `mycroft.conf`:
 
 ```json
+{
   "tts": {
     "module": "ovos-tts-plugin-cotovia",
-    "ovos-tts-plugin-cotovia": {
-      "voice": "sabela",
-      "lang": "es",
-      "pitch_scale_factor": 80,
-      "time_scale_factor": 80,
-      "bin": "/usr/bin/cotovia"
-    }
+    "ovos-tts-plugin-cotovia": {}
   }
+}
 ```
 
-## Docker (ovos-tts-server)
+The `lang` that the plugin gets must be a Galician (`gl`) or Spanish (`es`) tag.
+The default global `lang` of OpenVoiceOS is `en-US`.
+With that value and no other `lang`, the plugin does not load.
+Set the global `lang`, or add `lang` to the plugin section.
 
-A container image runs the plugin as an
-[`ovos-tts-server`](https://github.com/OpenVoiceOS/ovos-tts-server) (ElevenLabs-compatible
-API). CI builds and pushes this image to GHCR on every push to `dev` or `master`.
+| Key | Default | Effect |
+|---|---|---|
+| `lang` | the `tts` or global `lang` | Language of the engine. It starts with `gl` or `es`. |
+| `voice` | first voice in `data_path` | Voice name, for example `iago` or `sabela`. |
+| `pitch_scale_factor` | `100` | Pitch scale, in percent. |
+| `time_scale_factor` | `100` | Time scale, in percent. |
+| `data_path` | `/usr/share/cotovia/data` | Folder with the voices and the language data. |
+| `bin` | found by the plugin | Path of the `cotovia` program. |
 
-```bash
-docker run -p 9666:9666 ghcr.io/openvoiceos/ovos-tts-plugin-cotovia:latest
-curl "http://localhost:9666/synthesize/ola%20mundo?lang=gl" --output ola.wav
+On x86_64, the `cotovia` program inside the Python package does not finish with the `iago` voice
+([issue #43](https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/issues/43)).
+Install the Cotovia system package, so that `cotovia` is on `PATH`.
+
+## Example
+
+```python
+from ovos_tts_plugin_cotovia import CotoviaTTSPlugin
+
+tts = CotoviaTTSPlugin({"lang": "gl-es", "voice": "iago"})
+result = tts.get_tts("ola mundo", "ola.wav")
+print(result)  # ('ola.wav', None)
 ```
 
-The image bundles the Cotovia binary from the wheel. At build time, it also
-downloads the Galician linguistic data and the `iago` voice from SourceForge,
-into `/usr/share/cotovia/data`. This makes the running container fully offline.
-The build args `COTOVIA_VOICE` (default `iago`) and `COTOVIA_LANG` (default
-`gl-es`) bake the served voice and language into the image. To serve `sabela`,
-add its `.deb` package to the Dockerfile and rebuild. See the bundled
-`docker-compose.yml` for an example.
+## Documentation
 
-## Related projects
+| Page | What you get there |
+|---|---|
+| [Install Cotovia](docs/install-cotovia.md) | The program, the data and the voices on Debian and Arch |
+| [Configuration](docs/configuration.md) | Every key, the choice of language, values for each request |
+| [Voices and languages](docs/voices.md) | The voices, and the language tags that work |
+| [Use from Python](docs/python.md) | `get_tts`, its arguments and its errors |
+| [HTTP server and Docker](docs/server.md) | The container image with `ovos-tts-server` |
+| [OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/tts-plugins-reference/) | The plugin among the other TTS plugins of OpenVoiceOS |
 
-- [OpenVoiceOS/ovos-tts-server](https://github.com/OpenVoiceOS/ovos-tts-server) — serves this plugin over an ElevenLabs-compatible HTTP API.
+## Credits
+
+Cotovia is the work of the Multimedia Technologies Group of the University of Vigo
+and of the Centro Ramón Piñeiro para a Investigación en Humanidades.
+[AUTHORS.txt](ovos_tts_plugin_cotovia/data/lang/AUTHORS.txt) lists the people.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+The plugin code is Apache-2.0. See [LICENSE](LICENSE).
+The Python package also holds files with other licenses:
+
+- The `cotovia` programs in `ovos_tts_plugin_cotovia/bin/` report the license GPL-3.0+.
+- The language data in `ovos_tts_plugin_cotovia/data/lang/` is
+  [CC BY-SA 3.0](ovos_tts_plugin_cotovia/data/lang/COPYRIGHT_NOTICE.txt).
